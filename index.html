@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ტაიმერი & წამზომი</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="app">
+            <div class="tabs">
+                <button class="tab active" data-tab="stopwatch">⏱️ წამზომი</button>
+                <button class="tab" data-tab="timer">⏲️ ტაიმერი</button>
+            </div>
+
+            <!-- წამზომი -->
+            <div id="stopwatch" class="content active">
+                <div class="display">
+                    <span id="stopwatchDisplay">00:00:00.00</span>
+                </div>
+                
+                <div class="controls">
+                    <button id="stopwatchStart" class="btn btn-primary">დაწყება</button>
+                    <button id="stopwatchPause" class="btn btn-secondary hidden">პაუზა</button>
+                    <button id="stopwatchReset" class="btn btn-danger">გადატვირთვა</button>
+                    <button id="stopwatchLap" class="btn btn-info hidden">წრე</button>
+                </div>
+
+                <div id="lapsContainer" class="laps">
+                    <h3>წრეები</h3>
+                    <div id="lapsList"></div>
+                </div>
+            </div>
+
+            <!-- ტაიმერი -->
+            <div id="timer" class="content">
+                <div class="timer-input">
+                    <div class="time-picker">
+                        <div class="time-unit">
+                            <input type="number" id="hours" min="0" max="23" value="0">
+                            <label>საათი</label>
+                        </div>
+                        <span class="separator">:</span>
+                        <div class="time-unit">
+                            <input type="number" id="minutes" min="0" max="59" value="0">
+                            <label>წუთი</label>
+                        </div>
+                        <span class="separator">:</span>
+                        <div class="time-unit">
+                            <input type="number" id="seconds" min="0" max="59" value="0">
+                            <label>წამი</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="display">
+                    <span id="timerDisplay">00:00:00</span>
+                </div>
+
+                <div class="progress-ring">
+                    <svg width="200" height="200">
+                        <circle
+                            id="progressCircle"
+                            cx="100"
+                            cy="100"
+                            r="90"
+                            stroke="#667eea"
+                            stroke-width="8"
+                            fill="none"
+                            stroke-dasharray="565.48"
+                            stroke-dashoffset="565.48"
+                        />
+                    </svg>
+                </div>
+
+                <div class="controls">
+                    <button id="timerStart" class="btn btn-primary">დაწყება</button>
+                    <button id="timerPause" class="btn btn-secondary hidden">პაუზა</button>
+                    <button id="timerReset" class="btn btn-danger">გადატვირთვა</button>
+                </div>
+
+                <div class="quick-timers">
+                    <h3>სწრაფი ტაიმერები</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-time="60">1 წთ</button>
+                        <button class="quick-btn" data-time="300">5 წთ</button>
+                        <button class="quick-btn" data-time="600">10 წთ</button>
+                        <button class="quick-btn" data-time="900">15 წთ</button>
+                        <button class="quick-btn" data-time="1800">30 წთ</button>
+                        <button class="quick-btn" data-time="3600">1 სთ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="timerSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIF2S56+mWUQwMUKXh8bllHAU2jdXxy3cpBSd1xPDej0AKFl2z6OyrUxQJRp3e8L9pHgUsgs/y2oY2CBllu+zqk00MDFCl4vG5Zh0FNozU8Ml4KAQgdMPw34tBChZctOjrq1QTCUad3vC+ax4FLoLP8tmHNgcZZLvs6ZRNDAxQpeLxuWcdBDaL1PDHeCcEInTC7+CPQQoWXLPo66tUEwlGnd7wvmseBDCCz/LZhjYHGWS77OmTTgwMUKXi8blnHQQ2i9Twx3gnBCJ0wu/gkEEKFlyy6Our" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

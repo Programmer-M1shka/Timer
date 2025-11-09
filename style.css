@@ -1,0 +1,327 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.app {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #666;
+}
+
+.tab:hover {
+    color: #333;
+}
+
+.tab.active {
+    color: #007aff;
+    border-bottom-color: #007aff;
+}
+
+.content {
+    display: none;
+}
+
+.content.active {
+    display: block;
+}
+
+.display {
+    text-align: center;
+    margin: 40px 0;
+}
+
+#stopwatchDisplay,
+#timerDisplay {
+    font-size: 3.5em;
+    font-weight: 300;
+    color: #333;
+    font-family: 'Courier New', monospace;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+}
+
+.btn:hover {
+    background: #f9f9f9;
+    border-color: #ccc;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: #007aff;
+    color: white;
+    border-color: #007aff;
+}
+
+.btn-primary:hover {
+    background: #0051d5;
+    border-color: #0051d5;
+}
+
+.btn-secondary {
+    background: #ff9500;
+    color: white;
+    border-color: #ff9500;
+}
+
+.btn-secondary:hover {
+    background: #e68600;
+    border-color: #e68600;
+}
+
+.btn-danger {
+    background: #ff3b30;
+    color: white;
+    border-color: #ff3b30;
+}
+
+.btn-danger:hover {
+    background: #e6251a;
+    border-color: #e6251a;
+}
+
+.btn-info {
+    background: #34c759;
+    color: white;
+    border-color: #34c759;
+}
+
+.btn-info:hover {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* წამზომის წრეები */
+.laps {
+    margin-top: 30px;
+}
+
+.laps h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#lapsList {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.lap-item {
+    background: #f9f9f9;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eee;
+}
+
+.lap-number {
+    font-weight: 600;
+    color: #007aff;
+}
+
+.lap-time {
+    font-family: 'Courier New', monospace;
+    color: #666;
+}
+
+/* ტაიმერის ინფუთი */
+.timer-input {
+    margin-bottom: 20px;
+}
+
+.time-picker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-unit input {
+    width: 80px;
+    padding: 12px;
+    font-size: 2em;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-weight: 400;
+    transition: all 0.2s;
+}
+
+.time-unit input:focus {
+    border-color: #007aff;
+}
+
+.time-unit label {
+    margin-top: 8px;
+    color: #666;
+    font-size: 0.85em;
+}
+
+.separator {
+    font-size: 2em;
+    color: #999;
+    margin: 0 5px;
+}
+
+/* პროგრესის წრე */
+.progress-ring {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.progress-ring svg {
+    transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+    transition: stroke-dashoffset 0.3s linear;
+}
+
+/* სწრაფი ტაიმერები */
+.quick-timers {
+    margin-top: 30px;
+}
+
+.quick-timers h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.quick-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.quick-btn {
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-btn:hover {
+    background: #f9f9f9;
+    border-color: #ccc;
+}
+
+.quick-btn:active {
+    transform: scale(0.98);
+}
+
+/* Scrollbar */
+#lapsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#lapsList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#lapsList::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+#lapsList::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    #stopwatchDisplay,
+    #timerDisplay {
+        font-size: 2.5em;
+    }
+    
+    .time-unit input {
+        width: 60px;
+        font-size: 1.5em;
+    }
+    
+    .quick-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
